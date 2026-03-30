@@ -76,7 +76,10 @@ def analyze_content_documents(
     to_exclude: Set[str] = set()    # 一部でも非アーカイブ対象リンクあり
 
     for doc_id, linked_ids in doc_to_entities.items():
-        linked_set = set(linked_ids)
+        # Userレコード（Id が "005" 始まり）は除外する。
+        # ContentDocumentLink にはアップロードしたユーザー本人も LinkedEntityId として含まれるが、
+        # ユーザーはアーカイブ対象にならないため、判定から除く。
+        linked_set = {eid for eid in linked_ids if not eid.startswith("005")}
 
         has_archive_link = bool(linked_set & archive_target_ids)
         # ファイルのリンク先ID群 と 削除対象レコードID群 の積集合があるか
