@@ -1,0 +1,12 @@
+# Python
+output/*.csv
+__pycache__/
+*.pyc
+
+# Input / Output
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+
+.sfdx/*

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(python -c \"from src.fiscal_year import get_archive_cutoff_date; print\\(get_archive_cutoff_date\\(6\\)\\)\")",
+      "Bash(python:*)"
+    ]
+  }
+}

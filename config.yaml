@@ -1,0 +1,59 @@
+# ==============================================================================
+# Salesforce 削除対象ファイル抽出ツール 設定ファイル
+# ==============================================================================
+# 注意: 週次エクスポートのCSVヘッダーはSalesforce組織の言語設定に依存します。
+#       各 *_field の値は実際のCSVヘッダー名に合わせて変更してください。
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 入出力ディレクトリ
+# ------------------------------------------------------------------------------
+input_dir: "input"
+output_dir: "output"
+
+# ------------------------------------------------------------------------------
+# 削除対象オブジェクト設定
+# 入力CSVは削除対象レコードのみにフィルタリング済みのものを配置してください
+# ------------------------------------------------------------------------------
+objects:
+
+  case:
+    csv_file: "Case.csv"
+    id_field: "Id"
+
+  lead:
+    csv_file: "Lead.csv"
+    id_field: "Id"
+
+  opportunity:
+    csv_file: "Opportunity.csv"
+    id_field: "Id"
+
+  construction:
+    csv_file: "Construction__c.csv"
+    id_field: "Id"
+
+  operator_log:
+    csv_file: "OperatorLog__c.csv"
+    id_field: "Id"
+
+# ------------------------------------------------------------------------------
+# ファイル関連オブジェクト設定（全量データを配置すること）
+# ------------------------------------------------------------------------------
+files:
+
+  # ContentDocument
+  # 判定: 全リンク先が削除対象レコード かつ 少なくとも1件削除対象に紐づく
+  content_document:
+    link_csv: "ContentDocumentLink.csv"
+    link_document_id_field: "ContentDocumentId"
+    link_entity_id_field: "LinkedEntityId"
+    document_csv: "ContentDocument.csv"
+    document_id_field: "Id"
+    document_title_field: "Title"
+    document_extension_field: "FileExtension"
+    document_size_field: "ContentSize"
+    document_version_id_field: "LatestPublishedVersionId"
+    document_created_field: "CreatedDate"
+    document_modified_field: "LastModifiedDate"
+
