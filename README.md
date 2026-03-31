@@ -63,9 +63,26 @@ ContentDocumentLink・ContentDocument は、Salesforce から取得した**全�
 
 ## セットアップ
 
+### Dev Container を使う場合（推奨）
+
 1. VS Code でこのリポジトリを開く
 2. Dev Container で開く
 3. 依存パッケージはコンテナビルド時に自動でインストールされる
+
+### Dev Container を使わない場合（Windows ローカル環境）
+
+**前提条件**
+
+- [Python 3.12](https://www.python.org/downloads/) 以上がインストール済みであること
+
+**手順**
+
+```bash
+# 依存パッケージのインストール
+pip install -r requirements.txt
+```
+
+これで実行準備は完了です。
 
 ---
 
